@@ -1,0 +1,95 @@
+<!-- search-product.component.html -->
+<div class="page-container">
+  <div class="page-header">
+    <h2>Search Product</h2>
+    <span class="component-badge">SearchProductComponent</span>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Search Form Card -->
+  <div class="card">
+    <div class="card-body">
+      <div class="form-row">
+
+        <!-- Search by Name -->
+        <div class="form-group">
+          <label for="searchName">Search by Product Name</label>
+          <input
+            type="text"
+            id="searchName"
+            class="form-control"
+            [(ngModel)]="searchName"
+            placeholder="e.g. nike, samsung, iphone..."
+          />
+        </div>
+
+        <!-- Search by Category -->
+        <div class="form-group">
+          <label for="searchCategory">Filter by Category</label>
+          <select
+            id="searchCategory"
+            class="form-control"
+            [(ngModel)]="searchCategory"
+          >
+            <option value="">-- All Categories --</option>
+            <option *ngFor="let cat of categories" [value]="cat">
+              {{ cat | titlecase }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group-row">
+        <button class="btn btn-primary" (click)="onSearch()">
+          Search
+        </button>
+        <button class="btn btn-secondary" (click)="onClear()">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Results -->
+  <div class="results-section" *ngIf="searched">
+    <div class="results-header">
+      <span *ngIf="searchResults.length > 0">
+        {{ searchResults.length }} result(s) found
+      </span>
+      <span *ngIf="searchResults.length === 0" class="no-results-text">
+        No products match your search criteria.
+      </span>
+    </div>
+
+    <div class="table-wrapper" *ngIf="searchResults.length > 0">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of searchResults">
+            <td class="pid-cell">{{ product.pid }}</td>
+            <td class="name-cell">{{ product.pname | titlecase }}</td>
+            <td>
+              <span class="category-tag cat-{{ product.category }}">
+                {{ product.category | titlecase }}
+              </span>
+            </td>
+            <td class="price-cell">₹{{ product.price | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

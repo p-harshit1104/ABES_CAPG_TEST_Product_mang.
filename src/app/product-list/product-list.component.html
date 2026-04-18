@@ -1,0 +1,66 @@
+<!-- product-list.component.html -->
+<div class="page-container">
+  <div class="page-header">
+    <h2>Product List</h2>
+    <span class="component-badge">ProductListComponent</span>
+    <span class="count-badge" *ngIf="!isLoading">{{ products.length }} items</span>
+  </div>
+
+  
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading products from assets/db.json...</p>
+  </div>
+
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  
+  <div class="table-card" *ngIf="!isLoading && !errorMessage">
+    
+
+    <div class="table-wrapper" *ngIf="products.length > 0; else emptyState">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td class="pid-cell">{{ product.pid }}</td>
+            <td class="name-cell">{{ product.pname | titlecase }}</td>
+            <td>
+              <span class="category-tag cat-{{ product.category }}">
+                {{ product.category | titlecase }}
+              </span>
+            </td>
+            <td class="price-cell">₹{{ product.price | number:'1.2-2' }}</td>
+            <td>
+              <button
+                class="btn-delete"
+                (click)="deleteProduct(product.pid)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <p>No products available. All items have been deleted.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+<p>product-list works!</p>
